@@ -32,6 +32,12 @@ if [[ "$mode" == "pr" ]]; then
     echo "PR number must be a positive integer" >&2
     exit 1
   }
+  # Claude Code falls back to the checked-out branch if it cannot read the
+  # pull request, so check that GitHub serves its diff first.
+  gh pr diff "$pr_number" >/dev/null || {
+    echo "Cannot read pull request ${pr_number} with gh; check gh auth status and the repository" >&2
+    exit 1
+  }
   review_prompt="/review ${pr_number}"
 else
   if [[ "$base_ref" == -* ]] || ! git -C "$repo_root" rev-parse --verify --quiet "${base_ref}^{commit}" >/dev/null; then
