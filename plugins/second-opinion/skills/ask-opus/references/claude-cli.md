@@ -53,6 +53,8 @@ claude -p "$PROMPT" \
 
 `PROMPT` is a safely constructed variable containing the evidence and question. Redirecting stdin from `/dev/null` stops Claude Code waiting for piped input. Alternatively, pipe a prompt file to `claude -p` instead of passing `"$PROMPT"`. Do not interpolate untrusted text into shell source. Safe mode excludes ambient customisations and hooks; the empty tool set and MCP configuration keep this an advice-only consultation. Supply all relevant constraints explicitly.
 
+When Codex runs `claude` for this route, request sandbox escalation for each `claude` command rather than trying it in the sandbox first: Claude Code needs the network and its own `~/.claude` directory, which Codex's workspace sandbox blocks, so the command fails there with `EPERM` or an authentication error. Requesting escalation is not a bypass; the empty tool set, empty MCP configuration and safe mode keep the consultation advice-only.
+
 Do not use `--bare`: bare print mode can fail authentication even when interactive sign-in works. If authentication appears unavailable only inside a sandbox, check `claude auth status` in an already permitted host context before concluding credentials are missing; never bypass execution restrictions. If flags are rejected, inspect `claude --help`. Do not silently substitute another model or effort level.
 
 ## Read the result
