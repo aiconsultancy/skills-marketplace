@@ -13,9 +13,9 @@ Run Claude Code non-interactively from the repository root and return its review
 - For a pull request, accept a positive integer PR number. Do not interpolate unvalidated free-form input into a shell command.
 - If the request does not identify a PR, default to reviewing the current branch against `origin/main`.
 
-Use the bundled runner at `<skill-base-dir>/scripts/review.sh`, where `<skill-base-dir>` is the directory containing this `SKILL.md`. It validates the target, resolves the repository root, pins Claude Opus, and exposes only file inspection and explicitly allow-listed read-only Git/GitHub commands. Do not fetch, switch branches, create worktrees, or change files as part of this skill. If the local remote-tracking ref may be stale, state that limitation with the result.
+Use the bundled runner at `<skill-base-dir>/scripts/review.sh`, where `<skill-base-dir>` is the directory containing this `SKILL.md`. It validates the target, resolves the repository root, pins Claude Opus, and exposes only file inspection and an allow-list of Git and GitHub inspection commands. Do not fetch, switch branches, create worktrees, or change files as part of this skill. If the local remote-tracking ref may be stale, state that limitation with the result.
 
-When Codex executes the runner, request sandbox escalation for that command. Claude Code must create its own directory under `~/.claude/session-env`; Codex's workspace-only sandbox otherwise causes an `EPERM` failure before Claude can run even read-only Git commands. Explain that the escalation permits Claude's session bootstrap, while the runner's `dontAsk` mode and tool allow-list keep the review itself read-only. Do not first attempt the command in the workspace sandbox.
+When Codex executes the runner, request sandbox escalation for that command. Claude Code must create its own directory under `~/.claude/session-env`; Codex's workspace-only sandbox otherwise causes an `EPERM` failure before Claude can run even read-only Git commands. Explain that the escalation permits Claude's session bootstrap, while the runner's `dontAsk` mode and tool allow-list keep the review to inspection. Do not first attempt the command in the workspace sandbox.
 
 ## Run the review
 
