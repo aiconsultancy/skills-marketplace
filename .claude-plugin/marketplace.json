@@ -1,0 +1,51 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "aicd-skills",
+  "description": "Open-source agent skills for Claude Code and Codex: second opinions, code reviews, technical writing and Effect.",
+  "owner": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "plugins": [
+    {
+      "name": "second-opinion",
+      "source": "./plugins/second-opinion",
+      "description": "Second opinions from the newest Claude Fable, Claude Opus, GPT Astra and GPT Sol models, and a rubber duck to talk a plan through: a sub-agent for the host's own provider, the other provider's CLI otherwise.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/second-opinion"
+    },
+    {
+      "name": "opus-code-review",
+      "source": "./plugins/opus-code-review",
+      "description": "A read-only Claude Opus review of a branch or pull request, through the Claude Code CLI, from Claude Code or Codex.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/opus-code-review"
+    },
+    {
+      "name": "thermos",
+      "source": "./plugins/thermos",
+      "description": "Cursor's thermo-nuclear reviews: a deep security and correctness audit, a strict maintainability review, and both run in parallel. Run them by name.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermos"
+    },
+    {
+      "name": "effect",
+      "source": "./plugins/effect",
+      "description": "Effect's own skills for setting up the Effect TypeScript library in a repository and migrating a codebase from Effect v3 to v4.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect"
+    },
+    {
+      "name": "technical-doc-writer",
+      "source": "./plugins/technical-doc-writer",
+      "description": "Write short, complete, evidence-backed technical documentation in a repository, blending the Microsoft Writing Style Guide and ASD-STE100 Simplified Technical English.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/technical-doc-writer"
+    }
+  ]
+}
