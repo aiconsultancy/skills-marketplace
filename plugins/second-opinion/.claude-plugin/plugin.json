@@ -1,0 +1,18 @@
+{
+  "name": "second-opinion",
+  "version": "1.0.0",
+  "description": "Second opinions from the newest Claude Fable, Claude Opus, GPT Astra and GPT Sol models, and a rubber duck to talk a plan through: a sub-agent for the host's own provider, the other provider's CLI otherwise.",
+  "author": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/second-opinion",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "second opinion",
+    "consultation",
+    "claude",
+    "gpt"
+  ]
+}

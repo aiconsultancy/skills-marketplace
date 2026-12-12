@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ask Fable"
+  short_description: "Second opinions on the hardest questions with Claude Fable"

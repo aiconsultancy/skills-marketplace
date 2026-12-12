@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ask Sol"
+  short_description: "Second opinions with GPT Sol"

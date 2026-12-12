@@ -1,0 +1,3 @@
+interface:
+  display_name: "Rubber Duck"
+  short_description: "Talk a plan or problem through with a second model"
