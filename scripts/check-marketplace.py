@@ -4,7 +4,8 @@ Every folder in plugins/ is a plugin, listed in both marketplaces:
 .claude-plugin/marketplace.json for Claude Code and
 .agents/plugins/marketplace.json for Codex. Each plugin has a Claude Code
 manifest (.claude-plugin/plugin.json) and a Codex manifest (plugin.json)
-that agree on its name, version, description, author and licence. Each skill
+that agree on its name, version, description, author and licence, and its
+own LICENSE file, because each plugin is installed on its own. Each skill
 has a SKILL.md whose name is its folder's and an agents/openai.yaml for
 Codex; a skill that Claude Code runs only by name (disable-model-invocation)
 is also run only by name in Codex. Skill names are unique across the
@@ -25,7 +26,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ("name", "version", "description", "author", "license")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
-SOURCE_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \|$", re.M)
+SOURCE_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \|$")
 EXPLICIT_ONLY = re.compile(r"^\s+allow_implicit_invocation:\s*false\s*$", re.M)
 
 
@@ -54,11 +55,14 @@ def blob_hash(path):
 def check_marketplaces(plugins, problems):
     claude = load(ROOT / ".claude-plugin/marketplace.json", problems)
     codex = load(ROOT / ".agents/plugins/marketplace.json", problems)
-    listed = {
-        "Claude Code": {entry.get("name"): entry for entry in claude.get("plugins", [])},
-        "Codex": {entry.get("name"): entry for entry in codex.get("plugins", [])},
-    }
-    for client, entries in listed.items():
+    if claude.get("name") != codex.get("name"):
+        problems.append(f"the marketplaces have different names: {claude.get('name')!r} and {codex.get('name')!r}")
+    listed = {}
+    for client, marketplace in (("Claude Code", claude), ("Codex", codex)):
+        names = [entry.get("name") for entry in marketplace.get("plugins", [])]
+        if len(names) != len(set(names)):
+            problems.append(f"{client} marketplace lists a plugin more than once")
+        entries = listed[client] = {entry.get("name"): entry for entry in marketplace.get("plugins", [])}
         if set(entries) != set(plugins):
             problems.append(f"{client} marketplace lists {sorted(entries)}, but plugins/ holds {sorted(plugins)}")
     for name, entry in listed["Claude Code"].items():
@@ -69,8 +73,8 @@ def check_marketplaces(plugins, problems):
             if entry.get(key) != manifest.get(key):
                 problems.append(f"Claude Code marketplace: {name}'s {key} differs from its plugin.json")
     for name, entry in listed["Codex"].items():
-        if entry.get("source", {}).get("path") != f"./plugins/{name}":
-            problems.append(f"Codex marketplace: {name} has path {entry.get('source', {}).get('path')!r}")
+        if entry.get("source") != {"source": "local", "path": f"./plugins/{name}"}:
+            problems.append(f"Codex marketplace: {name} has source {entry.get('source')!r}")
         if entry.get("category") != codex_interface(name).get("category"):
             problems.append(f"Codex marketplace: {name}'s category differs from its plugin.json")
 
@@ -93,16 +97,21 @@ def check_plugin(folder, problems):
         problems.append(f"{name}: .claude-plugin/plugin.json names it {claude.get('name')!r}")
     if not claude.get("license"):
         problems.append(f"{name}: no licence in .claude-plugin/plugin.json")
+    if not (folder / "LICENSE").is_file():
+        problems.append(f"{name}: no LICENSE file, which an installed plugin needs")
     for key in SHARED:
         if claude.get(key) != codex.get(key):
             problems.append(f"{name}: the two manifests differ on {key}")
     if codex_interface(name).get("longDescription") != claude.get("description"):
         problems.append(f"{name}: plugin.json's longDescription differs from its description")
 
-    skills = sorted(path.parent for path in folder.glob("skills/*/SKILL.md"))
+    skills = sorted(path for path in folder.glob("skills/*") if path.is_dir())
     if not skills:
         problems.append(f"{name}: no skills")
     for skill in skills:
+        if not (skill / "SKILL.md").is_file():
+            problems.append(f"{name}: skills/{skill.name} has no SKILL.md")
+            continue
         meta = frontmatter(skill / "SKILL.md")
         if meta.get("name") != skill.name:
             problems.append(f"{name}: skills/{skill.name}/SKILL.md names it {meta.get('name')!r}")
@@ -120,7 +129,14 @@ def check_plugin(folder, problems):
 
     source = folder / "SOURCE.md"
     if source.is_file():
-        rows = SOURCE_ROW.findall(source.read_text(encoding="utf-8"))
+        rows = []
+        for number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith("| `"):
+                row = SOURCE_ROW.match(line)
+                if row:
+                    rows.append(row.groups())
+                else:
+                    problems.append(f"{name}: SOURCE.md line {number} is not | `file` | `40-character blob hash` |")
         if not rows:
             problems.append(f"{name}: SOURCE.md lists no vendored files")
         for relative, expected in rows:

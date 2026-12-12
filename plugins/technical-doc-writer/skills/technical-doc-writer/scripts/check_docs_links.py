@@ -13,8 +13,10 @@ space with a hyphen, and add -1, -2 and so on to repeated headings. An
 explicit <a id="..."> or <a name="..."> also counts as an anchor.
 
 Limits: only ATX headings (# Heading) count, and only inline links
-[text](target) and reference definitions [label]: target are read. Code
-blocks and inline code are ignored.
+[text](target) and reference definitions [label]: target are read. Fenced
+code blocks and inline code are ignored; indented code blocks are not. A
+target that contains parentheses, and the outer link of a linked image, are
+not read correctly.
 
 Exit status: 0 if every link resolves, 1 if any is broken, 2 on bad usage.
 """
@@ -55,13 +57,14 @@ def slug(heading):
 def anchors(path):
     """Return the set of anchors defined in a Markdown file."""
     text = blank_out(FENCE, read(path))
-    found, seen = set(HTML_ANCHOR.findall(text)), {}
+    headings, seen = set(), {}
     for match in HEADING.finditer(text):
-        base = slug(match.group(1))
-        count = seen.get(base, 0)
-        seen[base] = count + 1
-        found.add(base if count == 0 else f"{base}-{count}")
-    return frozenset(found)
+        base = anchor = slug(match.group(1))
+        while anchor in headings:
+            seen[base] = seen.get(base, 0) + 1
+            anchor = f"{base}-{seen[base]}"
+        headings.add(anchor)
+    return frozenset(headings | set(HTML_ANCHOR.findall(text)))
 
 
 def problem(source, target):
