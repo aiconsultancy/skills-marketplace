@@ -34,12 +34,13 @@ A skill can add `references/` for detail it reads when needed and `scripts/` for
 
 ## Checks
 
-Install the hooks once with `prek install`. Before a push they run:
+`prek.toml` is the one list of checks. Install the hooks once with `prek install`. Before a push they:
 
-- `python3 scripts/check-marketplace.py`: the marketplaces, manifests, skills and vendored files agree;
-- the link checker from `technical-doc-writer` on every Markdown file;
-- `scripts/check-private-terms.py`, for whoever holds a private-terms list.
+- parse every JSON, YAML and TOML file, and run shellcheck on shell scripts;
+- run `python3 scripts/check-marketplace.py`: the marketplaces, manifests, skills and vendored files agree;
+- run the link checker from `technical-doc-writer` on every Markdown file;
+- run `scripts/check-private-terms.py`, for whoever holds a private-terms list.
 
-CI runs the same checks on every pull request. With Claude Code installed, `claude plugin validate .` also checks the manifests against Claude Code's rules.
+CI runs the same hooks on every pull request with `prek run --all-files --hook-stage pre-push`. A separate workflow checks each pull request's commits, title and description for private terms, using the repository's secrets. With Claude Code installed, `claude plugin validate .` also checks the manifests against Claude Code's rules.
 
 Use conventional commit messages, and change `main` only through a pull request.

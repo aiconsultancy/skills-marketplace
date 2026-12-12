@@ -1,4 +1,5 @@
-# The checks prek.toml runs before a push, for every pull request and for main.
+# Runs the push hooks in prek.toml, the one list of checks, on every pull
+# request and on main.
 name: check
 
 on:
@@ -18,14 +19,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Marketplaces, manifests and skills
-        run: python3 scripts/check-marketplace.py
-      - name: Links in Markdown
-        if: ${{ !cancelled() }}
-        run: python3 plugins/technical-doc-writer/skills/technical-doc-writer/scripts/check_docs_links.py .
-      - name: Test the private terms check
-        if: ${{ !cancelled() }}
-        run: python3 -B scripts/test-check-private-terms.py
-      - name: Shell scripts
-        if: ${{ !cancelled() }}
-        run: shellcheck plugins/*/skills/*/scripts/*.sh
+      - name: Run the push hooks
+        run: pipx run --spec prek==0.5.11 prek run --all-files --hook-stage pre-push --show-diff-on-failure
