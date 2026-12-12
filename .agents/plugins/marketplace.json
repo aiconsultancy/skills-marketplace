@@ -29,10 +29,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "thermos",
+      "name": "thermo-nuclear-reviews",
       "source": {
         "source": "local",
-        "path": "./plugins/thermos"
+        "path": "./plugins/thermo-nuclear-reviews"
       },
       "policy": {
         "installation": "AVAILABLE",

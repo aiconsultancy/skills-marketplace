@@ -30,7 +30,7 @@ A skill can add `references/` for detail it reads when needed and `scripts/` for
 
 ## Vendored plugins
 
-`thermos` (Cursor) and `effect` (Effect) are copied unchanged from upstream under their MIT licences. Never edit a file listed in a plugin's `SOURCE.md`. To update one, copy the newer upstream file and update its commit and hash in `SOURCE.md`. The manifests and `agents/openai.yaml` files beside them are ours.
+`thermo-nuclear-reviews` (Cursor) and `effect` (Effect) are copied unchanged from upstream under their MIT licences. Never edit a file listed in a plugin's `SOURCE.md`. To update one, copy the newer upstream file and update its commit and hash in `SOURCE.md`. The manifests and `agents/openai.yaml` files beside them are ours.
 
 ## Checks
 

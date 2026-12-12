@@ -1,7 +1,0 @@
-interface:
-  display_name: "Thermos"
-  short_description: "Both thermo-nuclear reviews, findings merged"
-  default_prompt: "Use $thermos to run both thermo-nuclear reviews on this branch."
-
-policy:
-  allow_implicit_invocation: false

@@ -24,12 +24,12 @@
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/opus-code-review"
     },
     {
-      "name": "thermos",
-      "source": "./plugins/thermos",
-      "description": "Cursor's thermo-nuclear reviews: a deep security and correctness audit, a strict maintainability review, and both run in parallel. Run them by name.",
+      "name": "thermo-nuclear-reviews",
+      "source": "./plugins/thermo-nuclear-reviews",
+      "description": "Cursor's thermo-nuclear reviews: a deep security and correctness audit of a branch, and a strict maintainability review. Run them by name.",
       "version": "1.0.0",
       "category": "development",
-      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermos"
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews"
     },
     {
       "name": "effect",

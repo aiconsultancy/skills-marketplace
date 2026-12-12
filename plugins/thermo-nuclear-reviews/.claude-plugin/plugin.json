@@ -1,0 +1,17 @@
+{
+  "name": "thermo-nuclear-reviews",
+  "version": "1.0.0",
+  "description": "Cursor's thermo-nuclear reviews: a deep security and correctness audit of a branch, and a strict maintainability review. Run them by name.",
+  "author": {
+    "name": "Cursor",
+    "url": "https://github.com/cursor/plugins"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "code review",
+    "security review",
+    "code quality"
+  ]
+}
