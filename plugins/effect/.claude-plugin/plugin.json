@@ -1,0 +1,17 @@
+{
+  "name": "effect",
+  "version": "1.0.0",
+  "description": "Effect's own skills for setting up the Effect TypeScript library in a repository and migrating a codebase from Effect v3 to v4.",
+  "author": {
+    "name": "Effectful Technologies",
+    "url": "https://github.com/Effect-TS/skills"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "effect",
+    "typescript",
+    "migration"
+  ]
+}

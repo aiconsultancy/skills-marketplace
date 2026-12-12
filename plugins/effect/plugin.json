@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "effect",
+  "version": "1.0.0",
+  "description": "Effect's own skills for setting up the Effect TypeScript library in a repository and migrating a codebase from Effect v3 to v4.",
+  "author": {
+    "name": "Effectful Technologies",
+    "url": "https://github.com/Effect-TS/skills"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "effect",
+    "typescript",
+    "migration"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Effect",
+        "shortDescription": "Set up Effect and migrate from v3 to v4",
+        "longDescription": "Effect's own skills for setting up the Effect TypeScript library in a repository and migrating a codebase from Effect v3 to v4.",
+        "developerName": "Effectful Technologies",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect",
+        "defaultPrompt": [
+          "Set this repository up to use Effect."
+        ]
+      }
+    }
+  }
+}

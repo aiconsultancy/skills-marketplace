@@ -1,0 +1,7 @@
+interface:
+  display_name: "Effect v3 to v4"
+  short_description: "Migrate a codebase from Effect v3 to v4"
+  default_prompt: "Use $effect-v3-to-v4 to migrate this repository to Effect v4."
+
+policy:
+  allow_implicit_invocation: false

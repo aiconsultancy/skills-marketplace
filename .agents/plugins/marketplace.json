@@ -1,0 +1,68 @@
+{
+  "name": "aicd-skills",
+  "interface": {
+    "displayName": "AICD Skills"
+  },
+  "plugins": [
+    {
+      "name": "second-opinion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/second-opinion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "opus-code-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/opus-code-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "thermo-nuclear-reviews",
+      "source": {
+        "source": "local",
+        "path": "./plugins/thermo-nuclear-reviews"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "effect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/effect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "technical-doc-writer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/technical-doc-writer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

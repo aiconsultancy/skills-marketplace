@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "opus-code-review",
+  "version": "1.0.0",
+  "description": "A read-only Claude Opus review of a branch or pull request, through the Claude Code CLI, from Claude Code or Codex.",
+  "author": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/opus-code-review",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "code review",
+    "pull request",
+    "claude"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Opus Code Review",
+        "shortDescription": "Read-only Claude Opus review of a branch or PR",
+        "longDescription": "A read-only Claude Opus review of a branch or pull request, through the Claude Code CLI, from Claude Code or Codex.",
+        "developerName": "AICD",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/opus-code-review",
+        "defaultPrompt": [
+          "Review my branch against origin/main with Claude."
+        ]
+      }
+    }
+  }
+}

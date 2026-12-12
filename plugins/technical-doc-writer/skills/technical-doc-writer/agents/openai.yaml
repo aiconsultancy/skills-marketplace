@@ -1,0 +1,3 @@
+interface:
+  display_name: "Technical Doc Writer"
+  short_description: "Short, accurate docs checked against the code"

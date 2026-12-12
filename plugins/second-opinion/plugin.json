@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "second-opinion",
+  "version": "1.0.0",
+  "description": "Second opinions from the newest Claude Fable, Claude Opus, GPT Astra and GPT Sol models, and a rubber duck to talk a plan through: a sub-agent for the host's own provider, the other provider's CLI otherwise.",
+  "author": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/second-opinion",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "second opinion",
+    "consultation",
+    "claude",
+    "gpt"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Second Opinion",
+        "shortDescription": "Second opinions and a rubber duck from Claude and GPT models",
+        "longDescription": "Second opinions from the newest Claude Fable, Claude Opus, GPT Astra and GPT Sol models, and a rubber duck to talk a plan through: a sub-agent for the host's own provider, the other provider's CLI otherwise.",
+        "developerName": "AICD",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/second-opinion",
+        "defaultPrompt": [
+          "Get a second opinion on this problem.",
+          "Rubber-duck this plan with me."
+        ]
+      }
+    }
+  }
+}

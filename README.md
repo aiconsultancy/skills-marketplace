@@ -1,0 +1,45 @@
+# AICD skills marketplace
+
+Open-source agent skills for Claude Code and Codex, packaged as plugins.
+
+## Install
+
+Add the marketplace once, then install the plugins you want.
+
+Claude Code:
+
+```bash
+claude plugin marketplace add aiconsultancy/skills-marketplace
+claude plugin install second-opinion@aicd-skills
+```
+
+Codex:
+
+```bash
+codex plugin marketplace add aiconsultancy/skills-marketplace
+codex plugin add second-opinion@aicd-skills
+```
+
+Replace `second-opinion` with any plugin below. In Claude Code, `/plugin` also lists them.
+
+## Plugins
+
+| Plugin | Skills | What it does |
+| --- | --- | --- |
+| [`second-opinion`](plugins/second-opinion) | `ask-opus`, `ask-sol`, `ask-fable`, `ask-astra`, `rubber-duck` | Gets a second opinion from the newest Claude Opus or GPT Sol model, or from Claude Fable or GPT Astra for the hardest questions. `rubber-duck` talks a plan through before you commit to it. |
+| [`opus-code-review`](plugins/opus-code-review) | `opus-code-review` | Runs a read-only Claude Opus review of a branch or pull request. |
+| [`thermo-nuclear-reviews`](plugins/thermo-nuclear-reviews) | `thermo-nuclear-review`, `thermo-nuclear-code-quality-review` | Cursor's strict reviews: a security and correctness audit of a branch, and a maintainability review. |
+| [`technical-doc-writer`](plugins/technical-doc-writer) | `technical-doc-writer` | Writes short, complete technical docs, with every claim checked against the code. |
+| [`effect`](plugins/effect) | `effect-ts`, `effect-v3-to-v4` | Effect's own skills: set up the Effect TypeScript library, or migrate from v3 to v4. |
+
+The thermo-nuclear reviews and `effect-v3-to-v4` run only when you ask for them by name.
+
+`second-opinion` and `opus-code-review` can call the other vendor's command-line tool, so a skill that consults Claude from Codex needs the Claude Code CLI, signed in, and one that consults GPT from Claude Code needs the Codex CLI. The skills check this and tell you what is missing.
+
+## Licence
+
+[MIT](LICENSE). The `thermo-nuclear-reviews` and `effect` plugins are vendored unchanged from [Cursor](https://github.com/cursor/plugins) and [Effect](https://github.com/Effect-TS/skills) under their own MIT licences: see each plugin's `LICENSE` and `SOURCE.md`.
+
+## Contributing
+
+See [AGENTS.md](AGENTS.md).
