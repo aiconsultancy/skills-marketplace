@@ -1,0 +1,31 @@
+# The checks prek.toml runs before a push, for every pull request and for main.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Marketplaces, manifests and skills
+        run: python3 scripts/check-marketplace.py
+      - name: Links in Markdown
+        if: ${{ !cancelled() }}
+        run: python3 plugins/technical-doc-writer/skills/technical-doc-writer/scripts/check_docs_links.py .
+      - name: Test the private terms check
+        if: ${{ !cancelled() }}
+        run: python3 -B scripts/test-check-private-terms.py
+      - name: Shell scripts
+        if: ${{ !cancelled() }}
+        run: shellcheck plugins/*/skills/*/scripts/*.sh

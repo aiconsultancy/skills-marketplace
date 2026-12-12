@@ -1,0 +1,28 @@
+# Hooks for commits and pushes. Install once with `prek install`; run by hand
+# with `prek run --all-files`. CI runs the same checks (.github/workflows/).
+
+default_install_hook_types = ["pre-commit", "pre-push"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "no-commit-to-branch", args = ["--branch", "main"] },
+    { id = "check-merge-conflict" },
+    { id = "check-case-conflict" },
+    { id = "check-json" },
+    { id = "check-toml" },
+    { id = "check-yaml" },
+    { id = "detect-private-key" },
+]
+
+# Private terms are checked on every commit and push by whoever holds either
+# list (scripts/check-private-terms.py); without one they pass.
+[[repos]]
+repo = "local"
+hooks = [
+    { id = "private-terms-commit", name = "private terms in the staged change", entry = "python3 scripts/check-private-terms.py --staged", language = "system", stages = ["pre-commit"], always_run = true, pass_filenames = false },
+    { id = "private-terms-push", name = "private terms in the pushed commits", entry = "python3 scripts/check-private-terms.py --push", language = "system", stages = ["pre-push"], always_run = true, pass_filenames = false },
+    { id = "private-terms-tests", name = "test the private terms check", entry = "python3 -B scripts/test-check-private-terms.py", language = "system", stages = ["pre-push"], files = "^(prek\\.toml|\\.github/workflows/private-terms\\.yml|scripts/(test-)?check-private-terms\\.py)$", pass_filenames = false },
+    { id = "check-marketplace", name = "marketplaces, manifests and skills", entry = "python3 scripts/check-marketplace.py", language = "system", stages = ["pre-push"], always_run = true, pass_filenames = false },
+    { id = "check-links", name = "links in Markdown", entry = "python3 plugins/technical-doc-writer/skills/technical-doc-writer/scripts/check_docs_links.py .", language = "system", stages = ["pre-push"], always_run = true, pass_filenames = false },
+]

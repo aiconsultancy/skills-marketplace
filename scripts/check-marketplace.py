@@ -1,0 +1,132 @@
+"""Check that the marketplaces, plugin manifests and skills agree.
+
+Every folder in plugins/ is a plugin, listed in both marketplaces:
+.claude-plugin/marketplace.json for Claude Code and
+.agents/plugins/marketplace.json for Codex. Each plugin has a Claude Code
+manifest (.claude-plugin/plugin.json) and a Codex manifest (plugin.json)
+that agree on its name, version, description, author and licence. Each skill
+has a SKILL.md whose name is its folder's and an agents/openai.yaml for
+Codex. Skill names are unique across the marketplace. A plugin's SOURCE.md,
+if it has one, lists vendored files with their Git blob hashes, and each file
+must still match.
+
+Prints every problem found and exits 1 if there is any, otherwise 0.
+"""
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SHARED = ("name", "version", "description", "author", "license")
+FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+SOURCE_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \|$", re.M)
+
+
+def load(path, problems):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        problems.append(f"{path.relative_to(ROOT)}: {error}")
+        return {}
+
+
+def frontmatter(path):
+    """Return the top-level `key: value` pairs of a Markdown file's front matter."""
+    match = FRONTMATTER.match(path.read_text(encoding="utf-8"))
+    if not match:
+        return {}
+    pairs = (line.split(":", 1) for line in match.group(1).splitlines() if re.match(r"^[a-z-]+:", line))
+    return {key: value.strip().strip("\"'") for key, value in pairs}
+
+
+def blob_hash(path):
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def check_marketplaces(plugins, problems):
+    claude = load(ROOT / ".claude-plugin/marketplace.json", problems)
+    codex = load(ROOT / ".agents/plugins/marketplace.json", problems)
+    listed = {
+        "Claude Code": {entry.get("name"): entry for entry in claude.get("plugins", [])},
+        "Codex": {entry.get("name"): entry for entry in codex.get("plugins", [])},
+    }
+    for client, entries in listed.items():
+        if set(entries) != set(plugins):
+            problems.append(f"{client} marketplace lists {sorted(entries)}, but plugins/ holds {sorted(plugins)}")
+    for name, manifest in plugins.items():
+        entry = listed["Claude Code"].get(name, {})
+        if entry and entry.get("source") != f"./plugins/{name}":
+            problems.append(f"Claude Code marketplace: {name} has source {entry.get('source')!r}")
+        for key in ("version", "description"):
+            if entry and entry.get(key) != manifest.get(key):
+                problems.append(f"Claude Code marketplace: {name}'s {key} differs from its plugin.json")
+        path = listed["Codex"].get(name, {}).get("source", {}).get("path")
+        if name in listed["Codex"] and path != f"./plugins/{name}":
+            problems.append(f"Codex marketplace: {name} has path {path!r}")
+
+
+def check_plugin(folder, problems):
+    """Check one plugin; return its Claude Code manifest and its skill names."""
+    name = folder.name
+    claude = load(folder / ".claude-plugin/plugin.json", problems)
+    codex = load(folder / "plugin.json", problems)
+    if claude.get("name") != name:
+        problems.append(f"{name}: .claude-plugin/plugin.json names it {claude.get('name')!r}")
+    if not claude.get("license"):
+        problems.append(f"{name}: no licence in .claude-plugin/plugin.json")
+    for key in SHARED:
+        if claude.get(key) != codex.get(key):
+            problems.append(f"{name}: the two manifests differ on {key}")
+
+    skills = sorted(path.parent for path in folder.glob("skills/*/SKILL.md"))
+    if not skills:
+        problems.append(f"{name}: no skills")
+    for skill in skills:
+        meta = frontmatter(skill / "SKILL.md")
+        if meta.get("name") != skill.name:
+            problems.append(f"{name}: skills/{skill.name}/SKILL.md names it {meta.get('name')!r}")
+        if not meta.get("description"):
+            problems.append(f"{name}: skills/{skill.name}/SKILL.md has no description")
+        if not (skill / "agents/openai.yaml").is_file():
+            problems.append(f"{name}: skills/{skill.name} has no agents/openai.yaml")
+    for agent in sorted(folder.glob("agents/*.md")):
+        if frontmatter(agent).get("name") != agent.stem:
+            problems.append(f"{name}: agents/{agent.name} names it {frontmatter(agent).get('name')!r}")
+
+    source = folder / "SOURCE.md"
+    if source.is_file():
+        rows = SOURCE_ROW.findall(source.read_text(encoding="utf-8"))
+        if not rows:
+            problems.append(f"{name}: SOURCE.md lists no vendored files")
+        for relative, expected in rows:
+            vendored = folder / relative
+            if not vendored.is_file():
+                problems.append(f"{name}: SOURCE.md lists {relative}, which is missing")
+            elif blob_hash(vendored) != expected:
+                problems.append(f"{name}: {relative} no longer matches upstream; replace it rather than edit it")
+    return claude, [skill.name for skill in skills]
+
+
+def main():
+    problems = []
+    plugins, owners = {}, {}
+    for folder in sorted(path for path in (ROOT / "plugins").iterdir() if path.is_dir()):
+        plugins[folder.name], skills = check_plugin(folder, problems)
+        for skill in skills:
+            if skill in owners:
+                problems.append(f"skill {skill} is in both {owners[skill]} and {folder.name}")
+            owners[skill] = folder.name
+    check_marketplaces(plugins, problems)
+    for problem in problems:
+        print(problem)
+    print(f"{len(plugins)} plugins, {len(owners)} skills, {len(problems)} problems.")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
