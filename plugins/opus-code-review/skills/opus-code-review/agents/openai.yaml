@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opus Code Review"
+  short_description: "Review branches or PRs with Claude Opus"
+  default_prompt: "Use $opus-code-review to review my branch against origin/main."
