@@ -6,7 +6,9 @@ Every folder in plugins/ is a plugin, listed in both marketplaces:
 manifest (.claude-plugin/plugin.json) and a Codex manifest (plugin.json)
 that agree on its name, version, description, author and licence. Each skill
 has a SKILL.md whose name is its folder's and an agents/openai.yaml for
-Codex. Skill names are unique across the marketplace. A plugin's SOURCE.md,
+Codex; a skill that Claude Code runs only by name (disable-model-invocation)
+is also run only by name in Codex. Skill names are unique across the
+marketplace. A plugin's SOURCE.md,
 if it has one, lists vendored files with their Git blob hashes, and each file
 must still match.
 
@@ -24,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARED = ("name", "version", "description", "author", "license")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 SOURCE_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \|$", re.M)
+EXPLICIT_ONLY = re.compile(r"^\s+allow_implicit_invocation:\s*false\s*$", re.M)
 
 
 def load(path, problems):
@@ -58,16 +61,27 @@ def check_marketplaces(plugins, problems):
     for client, entries in listed.items():
         if set(entries) != set(plugins):
             problems.append(f"{client} marketplace lists {sorted(entries)}, but plugins/ holds {sorted(plugins)}")
-    for name, manifest in plugins.items():
-        entry = listed["Claude Code"].get(name, {})
-        if entry and entry.get("source") != f"./plugins/{name}":
+    for name, entry in listed["Claude Code"].items():
+        manifest = plugins.get(name, {})
+        if entry.get("source") != f"./plugins/{name}":
             problems.append(f"Claude Code marketplace: {name} has source {entry.get('source')!r}")
         for key in ("version", "description"):
-            if entry and entry.get(key) != manifest.get(key):
+            if entry.get(key) != manifest.get(key):
                 problems.append(f"Claude Code marketplace: {name}'s {key} differs from its plugin.json")
-        path = listed["Codex"].get(name, {}).get("source", {}).get("path")
-        if name in listed["Codex"] and path != f"./plugins/{name}":
-            problems.append(f"Codex marketplace: {name} has path {path!r}")
+    for name, entry in listed["Codex"].items():
+        if entry.get("source", {}).get("path") != f"./plugins/{name}":
+            problems.append(f"Codex marketplace: {name} has path {entry.get('source', {}).get('path')!r}")
+        if entry.get("category") != codex_interface(name).get("category"):
+            problems.append(f"Codex marketplace: {name}'s category differs from its plugin.json")
+
+
+def codex_interface(name):
+    """Return the Codex interface block of a plugin's plugin.json, or {}."""
+    try:
+        manifest = json.loads((ROOT / "plugins" / name / "plugin.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
 
 
 def check_plugin(folder, problems):
@@ -82,6 +96,8 @@ def check_plugin(folder, problems):
     for key in SHARED:
         if claude.get(key) != codex.get(key):
             problems.append(f"{name}: the two manifests differ on {key}")
+    if codex_interface(name).get("longDescription") != claude.get("description"):
+        problems.append(f"{name}: plugin.json's longDescription differs from its description")
 
     skills = sorted(path.parent for path in folder.glob("skills/*/SKILL.md"))
     if not skills:
@@ -92,11 +108,15 @@ def check_plugin(folder, problems):
             problems.append(f"{name}: skills/{skill.name}/SKILL.md names it {meta.get('name')!r}")
         if not meta.get("description"):
             problems.append(f"{name}: skills/{skill.name}/SKILL.md has no description")
-        if not (skill / "agents/openai.yaml").is_file():
+        codex_meta = skill / "agents/openai.yaml"
+        if not codex_meta.is_file():
             problems.append(f"{name}: skills/{skill.name} has no agents/openai.yaml")
+        elif meta.get("disable-model-invocation") == "true" and not EXPLICIT_ONLY.search(codex_meta.read_text(encoding="utf-8")):
+            problems.append(f"{name}: skills/{skill.name} runs only by name in Claude Code but not in Codex")
     for agent in sorted(folder.glob("agents/*.md")):
-        if frontmatter(agent).get("name") != agent.stem:
-            problems.append(f"{name}: agents/{agent.name} names it {frontmatter(agent).get('name')!r}")
+        agent_name = frontmatter(agent).get("name")
+        if agent_name != agent.stem:
+            problems.append(f"{name}: agents/{agent.name} names it {agent_name!r}")
 
     source = folder / "SOURCE.md"
     if source.is_file():

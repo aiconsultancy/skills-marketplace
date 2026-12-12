@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-FENCE = re.compile(r"^ {0,3}(```|~~~).*?^ {0,3}\1[^\n]*$", re.M | re.S)
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[^\n]*$", re.M | re.S)
 INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$", re.M)
 HTML_ANCHOR = re.compile(r"<a\s[^>]*\b(?:id|name)=[\"']([^\"']+)[\"']", re.I)
@@ -54,9 +54,9 @@ def slug(heading):
 @functools.lru_cache(maxsize=None)
 def anchors(path):
     """Return the set of anchors defined in a Markdown file."""
-    raw = read(path)
-    found, seen = set(HTML_ANCHOR.findall(raw)), {}
-    for match in HEADING.finditer(blank_out(FENCE, raw)):
+    text = blank_out(FENCE, read(path))
+    found, seen = set(HTML_ANCHOR.findall(text)), {}
+    for match in HEADING.finditer(text):
         base = slug(match.group(1))
         count = seen.get(base, 0)
         seen[base] = count + 1
