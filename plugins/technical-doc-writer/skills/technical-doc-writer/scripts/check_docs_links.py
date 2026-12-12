@@ -28,7 +28,12 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[^\n]*$", re.M | re.S)
+# A fence closes on a line of at least as many of its characters and nothing
+# else; a backtick fence's info string cannot contain a backtick.
+FENCE = re.compile(
+    r"^ {0,3}(?:(`{3,})[^`\n]*\n.*?^ {0,3}\1`*[ \t]*$|(~{3,})[^\n]*\n.*?^ {0,3}\2~*[ \t]*$)",
+    re.M | re.S,
+)
 INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$", re.M)
 HTML_ANCHOR = re.compile(r"<a\s[^>]*\b(?:id|name)=[\"']([^\"']+)[\"']", re.I)

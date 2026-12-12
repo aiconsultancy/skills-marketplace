@@ -27,7 +27,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARED = ("name", "version", "description", "author", "license")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 SOURCE_ROW = re.compile(r"^\| `([^`]+)` \| `([0-9a-f]{40})` \|$")
-EXPLICIT_ONLY = re.compile(r"^\s+allow_implicit_invocation:\s*false\s*$", re.M)
+EXPLICIT_ONLY = re.compile(
+    r"^policy:[ \t]*\n(?:[ \t]*(?:#.*)?\n|[ \t]+.*\n)*?[ \t]+allow_implicit_invocation:[ \t]*false[ \t]*(?:#.*)?$", re.M
+)
+TABLE_RULE = re.compile(r"\|[\s:|-]+\|")
 
 
 def load(path, problems):
@@ -85,7 +88,10 @@ def codex_interface(name):
         manifest = json.loads((ROOT / "plugins" / name / "plugin.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
+    if not isinstance(manifest, dict):
+        return {}
+    interface = ((manifest.get("extensions") or {}).get("com.openai") or {}).get("interface")
+    return interface if isinstance(interface, dict) else {}
 
 
 def check_plugin(folder, problems):
@@ -129,9 +135,13 @@ def check_plugin(folder, problems):
 
     source = folder / "SOURCE.md"
     if source.is_file():
-        rows = []
+        rows, in_table = [], False
         for number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
-            if line.startswith("| `"):
+            if not line.startswith("|"):
+                in_table = False
+            elif TABLE_RULE.fullmatch(line):
+                in_table = True
+            elif in_table:
                 row = SOURCE_ROW.match(line)
                 if row:
                     rows.append(row.groups())
