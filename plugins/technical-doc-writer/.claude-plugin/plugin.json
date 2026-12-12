@@ -1,0 +1,17 @@
+{
+  "name": "technical-doc-writer",
+  "version": "1.0.0",
+  "description": "Write short, complete, evidence-backed technical documentation in a repository, blending the Microsoft Writing Style Guide and ASD-STE100 Simplified Technical English.",
+  "author": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/technical-doc-writer",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "technical writing",
+    "docs"
+  ]
+}
