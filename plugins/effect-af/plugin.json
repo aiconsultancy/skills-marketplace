@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "effect-af",
+  "version": "1.0.0",
+  "description": "Write and review Effect 4 TypeScript with typed errors, scoped resources, service layers and type-aware linting.",
+  "author": {
+    "name": "withakay",
+    "url": "https://github.com/withakay/agent-skills"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "effect",
+    "typescript",
+    "code review",
+    "oxlint"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Effect AF",
+        "shortDescription": "Write and review idiomatic Effect 4 TypeScript",
+        "longDescription": "Write and review Effect 4 TypeScript with typed errors, scoped resources, service layers and type-aware linting.",
+        "developerName": "withakay",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af",
+        "defaultPrompt": [
+          "Use $effect-af to implement this service in Effect 4.",
+          "Use $effect-af-code-quality-review to review this change."
+        ]
+      }
+    }
+  }
+}
