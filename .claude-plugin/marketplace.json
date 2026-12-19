@@ -40,6 +40,14 @@
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect"
     },
     {
+      "name": "effect-af",
+      "source": "./plugins/effect-af",
+      "description": "Write and review Effect 4 TypeScript with typed errors, scoped resources, service layers and type-aware linting.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af"
+    },
+    {
       "name": "technical-doc-writer",
       "source": "./plugins/technical-doc-writer",
       "description": "Write short, complete, evidence-backed technical documentation in a repository, blending the Microsoft Writing Style Guide and ASD-STE100 Simplified Technical English.",
