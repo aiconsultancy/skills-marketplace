@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "effect-af",
-  "version": "1.0.0",
-  "description": "Write and review Effect 4 TypeScript with typed errors, scoped resources, service layers and type-aware linting.",
+  "version": "1.1.0",
+  "description": "Scaffold, write and review Effect 4 TypeScript with vertical slices, typed errors, scoped resources, service layers and type-aware linting.",
   "author": {
     "name": "withakay",
     "url": "https://github.com/withakay/agent-skills"
@@ -13,6 +13,8 @@
   "keywords": [
     "effect",
     "typescript",
+    "bun",
+    "project template",
     "code review",
     "oxlint"
   ],
@@ -20,12 +22,13 @@
     "com.openai": {
       "interface": {
         "displayName": "Effect AF",
-        "shortDescription": "Write and review idiomatic Effect 4 TypeScript",
-        "longDescription": "Write and review Effect 4 TypeScript with typed errors, scoped resources, service layers and type-aware linting.",
+        "shortDescription": "Scaffold, write and review idiomatic Effect 4 TypeScript",
+        "longDescription": "Scaffold, write and review Effect 4 TypeScript with vertical slices, typed errors, scoped resources, service layers and type-aware linting.",
         "developerName": "withakay",
         "category": "Developer Tools",
         "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af",
         "defaultPrompt": [
+          "Use $effect-project-template to scaffold a new Bun + Effect 4 project.",
           "Use $effect-af to implement this service in Effect 4.",
           "Use $effect-af-code-quality-review to review this change."
         ]

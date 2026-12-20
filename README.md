@@ -31,7 +31,7 @@ Replace `second-opinion` with any plugin below. In Claude Code, `/plugin` also l
 | [`thermo-nuclear-reviews`](plugins/thermo-nuclear-reviews) | `thermo-nuclear-review`, `thermo-nuclear-code-quality-review` | Cursor's strict reviews: a security and correctness audit of a branch, and a maintainability review. |
 | [`technical-doc-writer`](plugins/technical-doc-writer) | `technical-doc-writer` | Writes short, complete technical docs, with every claim checked against the code. |
 | [`effect`](plugins/effect) | `effect-ts`, `effect-v3-to-v4` | Effect's own skills: set up the Effect TypeScript library, or migrate from v3 to v4. |
-| [`effect-af`](plugins/effect-af) | [`effect-af`](plugins/effect-af/skills/effect-af/SKILL.md), [`effect-af-code-quality-review`](plugins/effect-af/skills/effect-af-code-quality-review/SKILL.md) | Write and review Effect 4 services, error handling, resource lifetimes and lint rules. |
+| [`effect-af`](plugins/effect-af) | [`effect-af`](plugins/effect-af/skills/effect-af/SKILL.md), [`effect-af-code-quality-review`](plugins/effect-af/skills/effect-af-code-quality-review/SKILL.md), [`effect-project-template`](plugins/effect-af/skills/effect-project-template/SKILL.md) | Scaffold, write and review Effect 4 projects, services, error handling, resource lifetimes and lint rules. |
 
 The thermo-nuclear reviews and `effect-v3-to-v4` run only when you ask for them by name.
 
@@ -41,7 +41,7 @@ The thermo-nuclear reviews and `effect-v3-to-v4` run only when you ask for them 
 
 [MIT](LICENSE). The `thermo-nuclear-reviews` and `effect` plugins are vendored unchanged from [Cursor](https://github.com/cursor/plugins) and [Effect](https://github.com/Effect-TS/skills) under their own MIT licences: see each plugin's `LICENSE` and `SOURCE.md`.
 
-[Effect AF](plugins/effect-af/SOURCE.md) adapts [withakay’s skills](https://github.com/withakay/agent-skills/pull/1) under the [MIT licence](plugins/effect-af/LICENSE).
+[Effect AF](plugins/effect-af/SOURCE.md) adapts [withakay’s skills](https://github.com/withakay/agent-skills) under the [MIT licence](plugins/effect-af/LICENSE).
 
 ## Contributing
 

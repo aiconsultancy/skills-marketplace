@@ -42,8 +42,8 @@
     {
       "name": "effect-af",
       "source": "./plugins/effect-af",
-      "description": "Write and review Effect 4 TypeScript with typed errors, scoped resources, service layers and type-aware linting.",
-      "version": "1.0.0",
+      "description": "Scaffold, write and review Effect 4 TypeScript with vertical slices, typed errors, scoped resources, service layers and type-aware linting.",
+      "version": "1.1.0",
       "category": "development",
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af"
     },
