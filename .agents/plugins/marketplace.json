@@ -65,6 +65,18 @@
       "category": "Developer Tools"
     },
     {
+      "name": "test-suite-optimisation",
+      "source": {
+        "source": "local",
+        "path": "./plugins/test-suite-optimisation"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "technical-doc-writer",
       "source": {
         "source": "local",

@@ -48,6 +48,14 @@
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af"
     },
     {
+      "name": "test-suite-optimisation",
+      "source": "./plugins/test-suite-optimisation",
+      "description": "Reduce test runtime and CPU use. Verify that faster tests still catch the same regressions.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/test-suite-optimisation"
+    },
+    {
       "name": "technical-doc-writer",
       "source": "./plugins/technical-doc-writer",
       "description": "Write short, complete, evidence-backed technical documentation in a repository, blending the Microsoft Writing Style Guide and ASD-STE100 Simplified Technical English.",
