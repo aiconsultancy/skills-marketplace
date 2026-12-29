@@ -1,5 +1,6 @@
 ---
 name: thermo-nuclear-test-suite-optimisation
+disable-model-invocation: true
 description: Use when asked to speed up an existing test suite, reduce test compute or repeated setup, improve isolation and determinism across tests, or evaluate a Fin-style test rewrite. Excludes pruning redundant tests alone, diagnosing a single failure, tuning production performance and changing CI infrastructure alone.
 ---
 

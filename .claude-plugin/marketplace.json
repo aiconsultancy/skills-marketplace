@@ -24,12 +24,12 @@
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/opus-code-review"
     },
     {
-      "name": "thermo-nuclear-reviews",
-      "source": "./plugins/thermo-nuclear-reviews",
-      "description": "Cursor's thermo-nuclear reviews: a deep security and correctness audit of a branch, and a strict maintainability review. Run them by name.",
-      "version": "1.0.0",
+      "name": "thermo-nuclear-skills",
+      "source": "./plugins/thermo-nuclear-skills",
+      "description": "Review changes for security, correctness and maintainability. Optimise test suites on request.",
+      "version": "2.0.0",
       "category": "development",
-      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews"
+      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-skills"
     },
     {
       "name": "effect",
@@ -46,14 +46,6 @@
       "version": "1.1.0",
       "category": "development",
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/effect-af"
-    },
-    {
-      "name": "test-suite-optimisation",
-      "source": "./plugins/test-suite-optimisation",
-      "description": "Reduce test runtime and CPU use. Verify that faster tests still catch the same regressions.",
-      "version": "1.0.0",
-      "category": "development",
-      "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/test-suite-optimisation"
     },
     {
       "name": "technical-doc-writer",

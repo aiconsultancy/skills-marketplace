@@ -29,10 +29,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "thermo-nuclear-reviews",
+      "name": "thermo-nuclear-skills",
       "source": {
         "source": "local",
-        "path": "./plugins/thermo-nuclear-reviews"
+        "path": "./plugins/thermo-nuclear-skills"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -57,18 +57,6 @@
       "source": {
         "source": "local",
         "path": "./plugins/effect-af"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "test-suite-optimisation",
-      "source": {
-        "source": "local",
-        "path": "./plugins/test-suite-optimisation"
       },
       "policy": {
         "installation": "AVAILABLE",

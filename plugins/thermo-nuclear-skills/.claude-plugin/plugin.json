@@ -1,0 +1,13 @@
+{
+  "name": "thermo-nuclear-skills",
+  "version": "2.0.0",
+  "description": "Review changes for security, correctness and maintainability. Optimise test suites on request.",
+  "author": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-skills",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": ["code review", "security", "maintainability", "testing", "performance"]
+}

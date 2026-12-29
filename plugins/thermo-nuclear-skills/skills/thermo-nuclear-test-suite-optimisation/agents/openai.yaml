@@ -3,4 +3,4 @@ interface:
   short_description: "Halve suite time and compute without losing fault detection"
   default_prompt: "Use $thermo-nuclear-test-suite-optimisation to target half the time and compute across the whole suite. Redesign expensive test groups and prove the replacements catch the same regressions."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

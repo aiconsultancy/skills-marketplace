@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "thermo-nuclear-skills",
+  "version": "2.0.0",
+  "description": "Review changes for security, correctness and maintainability. Optimise test suites on request.",
+  "author": {
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
+  },
+  "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-skills",
+  "repository": "https://github.com/aiconsultancy/skills-marketplace",
+  "license": "MIT",
+  "keywords": ["code review", "security", "maintainability", "testing", "performance"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Thermo-Nuclear Skills",
+        "shortDescription": "Review code and optimise test suites on request",
+        "longDescription": "Review changes for security, correctness and maintainability. Optimise test suites on request.",
+        "developerName": "AICD",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-skills",
+        "defaultPrompt": [
+          "Run a thermo-nuclear review of this branch."
+        ]
+      }
+    }
+  }
+}
