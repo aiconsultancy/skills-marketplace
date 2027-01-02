@@ -26,8 +26,8 @@
     {
       "name": "thermo-nuclear-reviews",
       "source": "./plugins/thermo-nuclear-reviews",
-      "description": "Independent reviews of a branch, run by name: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
-      "version": "1.1.0",
+      "description": "Independent reviews of a branch by fresh Claude and GPT reviewers: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
+      "version": "1.2.0",
       "category": "development",
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews"
     },

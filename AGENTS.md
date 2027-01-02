@@ -19,7 +19,7 @@ plugins/<plugin>/
   agents/<agent>.md               Claude Code subagents, if any
 ```
 
-A skill can add `references/` for detail it reads when needed and `scripts/` for helpers. Keep each skill self-contained: it can be installed without the others.
+A skill can add `references/` for detail it reads when needed and `scripts/` for helpers. Keep each skill self-contained: it can be installed without the others. `run-reviews` is the exception, because it runs the other reviews in its plugin.
 
 ## Add or change a plugin
 
