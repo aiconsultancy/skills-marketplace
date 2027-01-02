@@ -15,9 +15,10 @@ base=origin/main
 base=$(git merge-base "$base" HEAD)
 head=$(git rev-parse HEAD)
 runs=("$@")
-subspace=${SUBSPACE_HOME:-$HOME/.subspace}/bin/subspace_reviews.mjs
-if [[ $# -eq 0 && $issue =~ ^[A-Z][A-Z0-9]*-[0-9]+$ && -f $subspace ]]; then
-  chosen=$(node "$subspace" "$issue")
+subspace=${SUBSPACE_HOME:-$HOME/.subspace}/bin
+if [[ $# -eq 0 && $issue =~ ^[A-Z][A-Z0-9]*-[0-9]+$ && -d $subspace ]]; then
+  [[ -f $subspace/subspace_reviews.mjs ]] || { echo "Set up Subspace's helpers again to get subspace_reviews.mjs, or name the reviews." >&2; exit 2; }
+  chosen=$(node "$subspace/subspace_reviews.mjs" "$issue")
   while IFS= read -r run; do runs+=("$run"); done <<< "$chosen"
 elif [[ $# -eq 0 ]]; then
   runs=(defect-review:opus defect-review:sol thermo-nuclear-review:opus
@@ -50,7 +51,7 @@ Finish with approved, approved-with-observations or changes-requested."
     sol) codex exec --model "$sol" -c 'model_reasoning_effort="xhigh"' \
       -c project_doc_max_bytes=0 \
       --sandbox read-only --ignore-rules --ephemeral - <<< "$prompt" ;;
-    */*) opencode run --standalone --archived --agent plan -m "$2" <<< "$prompt" ;;
+    */*) OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode run --standalone --archived --agent plan -m "$2" <<< "$prompt" ;;
     *) echo "Unknown model: $2. Use opus, sol or provider/model." ;;
   esac
 }
