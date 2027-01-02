@@ -4,8 +4,8 @@
   "version": "1.2.0",
   "description": "Independent reviews of a branch by fresh Claude and GPT reviewers: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
   "author": {
-    "name": "Cursor",
-    "url": "https://github.com/cursor/plugins"
+    "name": "AICD",
+    "url": "https://github.com/aiconsultancy"
   },
   "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews",
   "repository": "https://github.com/aiconsultancy/skills-marketplace",
@@ -21,7 +21,7 @@
         "displayName": "Thermo-Nuclear Reviews",
         "shortDescription": "Independent defect, security, quality and test reviews",
         "longDescription": "Independent reviews of a branch by fresh Claude and GPT reviewers: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
-        "developerName": "Cursor",
+        "developerName": "AICD",
         "category": "Developer Tools",
         "websiteURL": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews",
         "defaultPrompt": [
