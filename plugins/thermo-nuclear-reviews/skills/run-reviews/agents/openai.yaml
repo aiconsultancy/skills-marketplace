@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Reviews"
+  short_description: "Independent reviews of a branch by fresh reviewers"
+  default_prompt: "Use $run-reviews to review this branch."

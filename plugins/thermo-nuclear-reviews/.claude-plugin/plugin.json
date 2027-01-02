@@ -1,7 +1,7 @@
 {
   "name": "thermo-nuclear-reviews",
-  "version": "1.1.0",
-  "description": "Independent reviews of a branch, run by name: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
+  "version": "1.2.0",
+  "description": "Independent reviews of a branch by fresh Claude and GPT reviewers: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
   "author": {
     "name": "Cursor",
     "url": "https://github.com/cursor/plugins"
