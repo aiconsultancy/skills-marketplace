@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Review the last commit on this branch with fresh, read-only reviewers.
 # Usage: review.sh <issue> [base] [review:model ...]
+#   issue   a Subspace key, or the full link of an issue in any other tracker
 #   review  a review skill in this plugin, or the full path of a file with your own text
 #   model   opus, sol, or provider/model for a model that OpenCode runs
 # With no reviews named, a Subspace issue gets those its project turned on, and any other issue gets five.
@@ -64,6 +65,6 @@ status=0
 for i in "${!runs[@]}"; do
   printf '\n# %s\n\n' "${runs[i]}"
   cat "$out/$i.md"
-  tail -5 "$out/$i.md" | grep -qiE 'approved|changes.requested' || { echo "No verdict. See $out/$i.log"; status=1; }
+  tail -5 "$out/$i.md" | grep -qiE 'approved|changes.requested' || { echo "No verdict at the end of this review. See $out/$i.log"; status=1; }
 done
 exit $status
