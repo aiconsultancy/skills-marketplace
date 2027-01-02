@@ -1,27 +1,28 @@
 #!/usr/bin/env bash
 # Review the last commit on this branch with fresh, read-only reviewers.
-# Usage: review.sh <issue> [base] [review:model ... | -]
-#   review  a review skill in this plugin, or the path of a file with your own text
+# Usage: review.sh <issue> [base] [review:model ...]
+#   review  a review skill in this plugin, or the full path of a file with your own text
 #   model   opus, sol, or provider/model for a model that OpenCode runs
-#   -       read the reviews from standard input, one a line
+# With no reviews named, a Subspace issue gets those its project turned on, and any other issue gets five.
 set -euo pipefail
 
 [[ -z ${RUN_REVIEWS:-} ]] || { echo "A reviewer cannot start more reviewers." >&2; exit 2; }
 export RUN_REVIEWS=1
-issue=${1:?Usage: review.sh <issue> [base] [review:model ... | -]}
+issue=${1:?Usage: review.sh <issue> [base] [review:model ...]}
 shift
 base=origin/main
-[[ $# -eq 0 || $1 == *:* || $1 == - ]] || { base=$1; shift; }
+[[ $# -eq 0 || $1 == *:* ]] || { base=$1; shift; }
 base=$(git merge-base "$base" HEAD)
 head=$(git rev-parse HEAD)
 runs=("$@")
-if [[ ${1:-} == - ]]; then
-  runs=()
-  while IFS= read -r run || [[ -n $run ]]; do runs+=("$run"); done
-  [[ ${#runs[@]} -gt 0 ]] || { echo "No reviews were given." >&2; exit 2; }
+subspace=${SUBSPACE_HOME:-$HOME/.subspace}/bin/subspace_reviews.mjs
+if [[ $# -eq 0 && $issue =~ ^[A-Z][A-Z0-9]*-[0-9]+$ && -f $subspace ]]; then
+  chosen=$(node "$subspace" "$issue")
+  while IFS= read -r run; do runs+=("$run"); done <<< "$chosen"
+elif [[ $# -eq 0 ]]; then
+  runs=(defect-review:opus defect-review:sol thermo-nuclear-review:opus
+    thermo-nuclear-code-quality-review:opus thermo-nuclear-test-review:sol)
 fi
-[[ $# -gt 0 ]] || runs=(defect-review:opus defect-review:sol thermo-nuclear-review:opus
-  thermo-nuclear-code-quality-review:opus thermo-nuclear-test-review:sol)
 skills=$(cd "$(dirname "$0")/../.." && pwd)
 sol=$(codex debug models | grep -oE 'gpt-[0-9.]+-sol' | sort -V | tail -1 || true)
 out=$(mktemp -d)
@@ -34,7 +35,8 @@ trap 'git worktree remove --force "$out/tree"' EXIT
 # Reviewers read the request and the change at the source. Nobody writes them a brief.
 review() {
   local text=$skills/$1/SKILL.md prompt
-  [[ -f $text ]] || text=$1
+  # Only a full path names a file, so a review's name can never read one by accident.
+  [[ $1 != /* ]] || text=$1
   prompt="$(cat "$text")
 
 Review commit $head against $base. The request is issue $issue. Read it first.
