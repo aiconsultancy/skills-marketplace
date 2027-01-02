@@ -1,19 +1,25 @@
 #!/usr/bin/env bash
 # Review the last commit on this branch with fresh, read-only reviewers.
-# Usage: review.sh <issue> [base] [review:model ...]
+# Usage: review.sh <issue> [base] [review:model ... | -]
 #   review  a review skill in this plugin, or the path of a file with your own text
-#   model   opus or sol
+#   model   opus, sol, or provider/model for a model that OpenCode runs
+#   -       read the reviews from standard input, one a line
 set -euo pipefail
 
 [[ -z ${RUN_REVIEWS:-} ]] || { echo "A reviewer cannot start more reviewers." >&2; exit 2; }
 export RUN_REVIEWS=1
-issue=${1:?Usage: review.sh <issue> [base] [review:model ...]}
+issue=${1:?Usage: review.sh <issue> [base] [review:model ... | -]}
 shift
 base=origin/main
-[[ $# -eq 0 || $1 == *:* ]] || { base=$1; shift; }
+[[ $# -eq 0 || $1 == *:* || $1 == - ]] || { base=$1; shift; }
 base=$(git merge-base "$base" HEAD)
 head=$(git rev-parse HEAD)
 runs=("$@")
+if [[ ${1:-} == - ]]; then
+  runs=()
+  while IFS= read -r run || [[ -n $run ]]; do runs+=("$run"); done
+  [[ ${#runs[@]} -gt 0 ]] || { echo "No reviews were given." >&2; exit 2; }
+fi
 [[ $# -gt 0 ]] || runs=(defect-review:opus defect-review:sol thermo-nuclear-review:opus
   thermo-nuclear-code-quality-review:opus thermo-nuclear-test-review:sol)
 skills=$(cd "$(dirname "$0")/../.." && pwd)
@@ -42,11 +48,12 @@ Finish with approved, approved-with-observations or changes-requested."
     sol) codex exec --model "$sol" -c 'model_reasoning_effort="xhigh"' \
       -c project_doc_max_bytes=0 \
       --sandbox read-only --ignore-rules --ephemeral - <<< "$prompt" ;;
-    *) echo "Unknown model: $2. Use opus or sol." ;;
+    */*) opencode run --standalone --archived --agent plan -m "$2" <<< "$prompt" ;;
+    *) echo "Unknown model: $2. Use opus, sol or provider/model." ;;
   esac
 }
 for i in "${!runs[@]}"; do
-  review "${runs[i]%:*}" "${runs[i]##*:}" > "$out/$i.md" 2> "$out/$i.log" &
+  review "${runs[i]%%:*}" "${runs[i]#*:}" > "$out/$i.md" 2> "$out/$i.log" &
 done
 wait
 

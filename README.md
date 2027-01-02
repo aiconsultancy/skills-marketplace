@@ -36,7 +36,7 @@ Replace `second-opinion` with any plugin below. In Claude Code, `/plugin` also l
 
 `effect-v3-to-v4` and the four reviews in `thermo-nuclear-reviews` run only when you ask for them by name.
 
-`second-opinion` and `opus-code-review` can call the other vendor's command-line tool, so a skill that consults Claude from Codex needs the Claude Code CLI, signed in, and one that consults GPT from Claude Code needs the Codex CLI. Those skills check this and tell you what is missing. `run-reviews` needs both tools.
+`second-opinion` and `opus-code-review` can call the other vendor's command-line tool, so a skill that consults Claude from Codex needs the Claude Code CLI, signed in, and one that consults GPT from Claude Code needs the Codex CLI. Those skills check this and tell you what is missing. `run-reviews` needs the tool of each model it runs.
 
 ## Licence
 
