@@ -26,8 +26,8 @@
     {
       "name": "thermo-nuclear-reviews",
       "source": "./plugins/thermo-nuclear-reviews",
-      "description": "Cursor's thermo-nuclear reviews: a deep security and correctness audit of a branch, and a strict maintainability review. Run them by name.",
-      "version": "1.0.0",
+      "description": "Independent reviews of a branch, run by name: defects, security and correctness, dead or over-engineered code, and tests. Based on Cursor's thermo-nuclear reviews.",
+      "version": "1.1.0",
       "category": "development",
       "homepage": "https://github.com/aiconsultancy/skills-marketplace/tree/main/plugins/thermo-nuclear-reviews"
     },
