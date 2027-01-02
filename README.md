@@ -34,7 +34,7 @@ Replace `second-opinion` with any plugin below. In Claude Code, `/plugin` also l
 | [`effect`](plugins/effect) | `effect-ts`, `effect-v3-to-v4` | Effect's own skills: set up the Effect TypeScript library, or migrate from v3 to v4. |
 | [`effect-af`](plugins/effect-af) | [`effect-af`](plugins/effect-af/skills/effect-af/SKILL.md), [`effect-af-code-quality-review`](plugins/effect-af/skills/effect-af-code-quality-review/SKILL.md), [`effect-project-template`](plugins/effect-af/skills/effect-project-template/SKILL.md) | Scaffold, write and review Effect 4 projects, services, error handling, resource lifetimes and lint rules. |
 
-The reviews in `thermo-nuclear-reviews` and `effect-v3-to-v4` run only when you ask for them by name.
+The reviews in `thermo-nuclear-reviews` and `effect-v3-to-v4` run only when you ask for them by name. Start each review in a fresh session, not the one that wrote the change.
 
 `second-opinion` and `opus-code-review` can call the other vendor's command-line tool, so a skill that consults Claude from Codex needs the Claude Code CLI, signed in, and one that consults GPT from Claude Code needs the Codex CLI. The skills check this and tell you what is missing.
 
